@@ -6,6 +6,7 @@
   "compilerOptions": {
     "skipLibCheck": false,
     "paths": {
+      "estree-walker": ["./node_modules/estree-walker/types/index.d.ts"],
       "swipe-pagination": ["./src/index.ts"],
       "svelte": ["./node_modules/svelte4"]
     }

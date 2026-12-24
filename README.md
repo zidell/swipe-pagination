@@ -291,12 +291,22 @@ Background story (Korean): [모바일을 위한 새로운 페이지네이션](ht
 ```bash
 npm i
 npm run dev         # demo at http://localhost:5173 with live source
-npm test            # vitest (jsdom); Svelte 5, 4 and a Svelte 3 compile/mount test
+npm test            # Vitest (jsdom), including both Svelte component sources
+npm run test:legacy # Svelte 3 compile/mount and Svelte 3/4 type checks in Docker
 npm run coverage    # 100% coverage is enforced
-npm run typecheck   # the repo, plus each Svelte entry against its own major
+npm run typecheck   # the repo and Svelte 5 declarations
 npm run build       # dist/ (ESM, CJS, IIFE, types, CSS, Svelte)
 npm run build:demo  # demo/dist
 ```
+
+CI and release verification run the legacy suite separately. Set
+`CONTAINER_RUNTIME=podman` to run it with Podman. The image build downloads
+Svelte 3.59.2 and 4.2.20 and verifies the pinned SHA-512 digests. The test
+container runs offline as an unprivileged user with no host mounts. It uses
+the Svelte 3 compiler on local fixtures and only the Svelte 4 declarations.
+These versions have known security advisories. Review the pins in
+`scripts/legacy.Dockerfile` separately from the npm lockfile. Consumers
+should use a patched Svelte 5 release for new applications.
 
 Releasing: bump `version` in `package.json`, commit, then `git tag v0.2.0 && git push --tags`. CI tests, publishes to npm and deploys the demo.
 

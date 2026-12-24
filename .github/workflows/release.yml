@@ -30,6 +30,9 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run coverage
+      - run: npm run test:legacy
+        env:
+          NODE_VERSION: 24
       - run: npm run build
 
   publish:

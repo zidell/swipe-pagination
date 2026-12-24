@@ -172,9 +172,10 @@
     "build": "rm -rf dist && tsup && node scripts/build-assets.mjs",
     "build:demo": "vite build --config demo/vite.config.ts",
     "test": "vitest run",
+    "test:legacy": "sh scripts/test-legacy.sh",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.svelte5.json && tsc --noEmit -p tsconfig.svelte4.json && tsc --noEmit -p tsconfig.svelte3.json",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.svelte5.json",
     "prepublishOnly": "npm run typecheck && npm run coverage && npm run build"
   },
   "peerDependencies": {
@@ -208,8 +209,6 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "svelte": "^5.57.0",
-    "svelte3": "npm:svelte@^3.59.2",
-    "svelte4": "npm:svelte@^4.2.20",
     "tailwindcss": "^4.3.3",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",
